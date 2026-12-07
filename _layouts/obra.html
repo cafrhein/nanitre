@@ -28,7 +28,17 @@ layout: default
     </aside>
   </div>
 
-  <nav class="obra-back" aria-label="Volver al portafolio">
+  <nav class="obra-back" aria-label="Navegación entre obras">
     <a class="text-link" href="{{ '/portfolio/' | relative_url }}"><span aria-hidden="true">←</span> Toda la obra</a>
+    {% assign current_work_found = false %}
+    {% for obra in site.portfolio %}
+      {% if current_work_found %}
+        <a class="text-link" href="{{ obra.url | relative_url }}" aria-label="Siguiente obra: {{ obra.title | escape }}">Siguiente obra <span aria-hidden="true">→</span></a>
+        {% break %}
+      {% endif %}
+      {% if obra.url == page.url %}
+        {% assign current_work_found = true %}
+      {% endif %}
+    {% endfor %}
   </nav>
 </article>
