@@ -2,7 +2,7 @@
 layout: default
 ---
 
-<article class="obra" data-obra="{{ page.url | escape }}" data-pixel="{{ site.meta_pixel_id | escape }}">
+<article class="obra" data-obra="{{ page.url | escape }}">
   <div class="obra-intro">
     <div class="obra-gallery">
       {% assign principal = '/assets/img/' | append: page.imagen_principal | relative_url %}

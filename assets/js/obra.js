@@ -36,26 +36,7 @@
     medirBarra.observe(compra);
   }
 
-  // El seguimiento es opcional y nunca interviene en la navegación al pago.
-  const pixel = obra.dataset.pixel;
-  if (!/^\d+$/.test(pixel)) return;
-  if (!window.fbq) {
-    const fbq = window.fbq = function () {
-      if (fbq.callMethod) fbq.callMethod.apply(fbq, arguments);
-      else fbq.queue.push(arguments);
-    };
-    window._fbq = fbq;
-    fbq.queue = [];
-    fbq.push = fbq;
-    fbq.loaded = true;
-    fbq.version = "2.0";
-    const script = document.createElement("script");
-    script.async = true;
-    script.src = "https://connect.facebook.net/es_LA/fbevents.js";
-    document.head.appendChild(script);
-  }
-  window.fbq("init", pixel);
-
+  // Eventos locales, sin almacenamiento ni envío a servicios externos.
   const params = new URLSearchParams(location.search);
   const datos = {
     content_ids: [obra.dataset.obra],
@@ -70,10 +51,11 @@
   for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "utm_id"]) {
     if (params.has(key)) datos[key] = params.get(key);
   }
-  window.fbq("track", "ViewContent", datos);
-  if (compra) {
-    compra.querySelector("a").addEventListener("click", () => {
-      window.fbq("track", "InitiateCheckout", datos);
+  document.dispatchEvent(new CustomEvent("ViewContent", { detail: datos }));
+  const pago = obra.querySelector("[data-checkout]");
+  if (pago) {
+    pago.addEventListener("click", () => {
+      document.dispatchEvent(new CustomEvent("InitiateCheckout", { detail: datos }));
     });
   }
 })();

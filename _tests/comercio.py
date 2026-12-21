@@ -4,7 +4,7 @@ import shutil
 import subprocess
 import tempfile
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 
 from playwright.sync_api import sync_playwright
 
@@ -35,7 +35,8 @@ def build(workspace):
         "archivo": {"estado_comercial": "no_en_venta"},
         "desconocida": {"estado_comercial": "otro"},
         "incompleta": {"url_pago": None},
-        "sinprecio": {"precio": None},
+        "sinprecio": {"precio": None, "title": "Óleo & luz"},
+        "consulta": {"precio": None, "url_pago": None},
         "cero": {"precio": 0},
         "decimales": {"precio": 1.234},
         "texto": {"precio": "sin precio"},
@@ -68,6 +69,12 @@ def build(workspace):
             assert html.count("Comprar esta obra") == 1 and "Entrega de prueba" in html
         else:
             assert "Comprar esta obra" not in html and "mpago.la" not in html, name
+        if name in ("correcta", "alias", "reservada", "vendida", "archivo", "desconocida"):
+            assert "obra-inquiry" not in html
+        elif name in ("sinprecio", "consulta", "cero", "decimales", "texto"):
+            assert "Precio por confirmar" in html and "Consultar precio" in html
+        else:
+            assert "Consultar compra" in html
         if name in ("reservada", "vendida"):
             assert name.capitalize() in html and "data-precio" not in html
         if name in ("archivo", "desconocida"):
@@ -90,10 +97,6 @@ def browser_checks(site):
         path = site / unquote(urlsplit(url).path.lstrip("/"))
         if path.is_dir():
             path = path / "index.html"
-        # Se prueba la instrumentación en memoria sin cargar el SDK de Meta.
-        if path.name == "index.html" and path.parent.name == "correcta":
-            html = path.read_text().replace('data-pixel=""', 'data-pixel="1"')
-            return route.fulfill(content_type="text/html", body=html)
         return route.fulfill(path=path)
 
     with sync_playwright() as playwright:
@@ -102,7 +105,12 @@ def browser_checks(site):
         page.set_default_timeout(6000)
         page.route("**/*", local)
         page.on("pageerror", lambda exc: errors.append(str(exc)))
-        page.add_init_script("window.events=[]; window.fbq=(...args)=>events.push(args)")
+        page.add_init_script("""
+            window.events = [];
+            for (const name of ["ViewContent", "InitiateCheckout", "Purchase"]) {
+                document.addEventListener(name, e => events.push([name, e.detail]));
+            }
+        """)
         page.goto(ORIGIN + "/obra/correcta/?utm_source=instagram&utm_campaign=arte&status=approved")
         for width in (320, 390, 760, 768, 1440):
             page.set_viewport_size({"width": width, "height": 800})
@@ -126,12 +134,24 @@ def browser_checks(site):
         assert page.locator(".obra-image").get_attribute("alt") == "Detalle"
         page.locator(".obra-purchase a").click()
         assert clicks == [LINK]
-        init, view, checkout = page.evaluate("events")
-        assert init[0] == "init" and view[1] == "ViewContent" and checkout[1] == "InitiateCheckout"
-        assert view[2] == checkout[2] == dict(content_ids=["/obra/correcta/"], content_name="correcta",
+        view, checkout = page.evaluate("events")
+        assert view[0] == "ViewContent" and checkout[0] == "InitiateCheckout"
+        assert view[1] == checkout[1] == dict(content_ids=["/obra/correcta/"], content_name="correcta",
             content_type="product", currency="MXN", value=12450.5, utm_source="instagram", utm_campaign="arte")
+        page.set_viewport_size({"width": 320, "height": 650})
+        page.goto(ORIGIN + "/obra/sinprecio/")
+        inquiry = page.locator(".obra-inquiry")
+        link = urlsplit(inquiry.get_attribute("href"))
+        assert link.scheme == "mailto" and link.path == "edtm1990@gmail.com"
+        assert "Óleo & luz" in parse_qs(link.query)["subject"][0]
+        assert "Óleo & luz" in parse_qs(link.query)["body"][0]
+        assert inquiry.bounding_box()["height"] >= 44
+        inquiry.evaluate("el => el.addEventListener('click', e => e.preventDefault())")
+        inquiry.click()
+        assert page.evaluate("events.map(e => e[0])") == ["ViewContent"]
         page.goto(ORIGIN + "/obra/vendida/?status=approved")
-        assert page.evaluate("events") == [] and not page.locator(".obra-purchase").count()
+        assert page.evaluate("events.map(e => e[0])") == ["ViewContent"]
+        assert not page.locator(".obra-purchase").count()
         page.locator(".cert-panel").click()
         assert page.locator("#resultTitle").text_content() == "vendida"
         assert page.locator(".result-row strong").last.text_content() == "Vendida"

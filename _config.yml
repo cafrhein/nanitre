@@ -38,5 +38,4 @@ defaults:
       moneda: MXN
       estado_comercial: no_en_venta
 
-# Dejar vacío hasta configurar la medición de campañas.
-meta_pixel_id:
+email_ventas: edtm1990@gmail.com

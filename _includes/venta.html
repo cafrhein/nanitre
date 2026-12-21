@@ -12,20 +12,31 @@
     {%- endcapture -%}
   {%- endif -%}
   {% if include.resumen %}
-    <p class="portfolio-sale">{{ etiqueta }}{% if mostrar_precio %} · {{ monto }}{% endif %}</p>
+    <p class="portfolio-sale">{{ etiqueta }}{% if mostrar_precio %} · {{ monto }}{% elsif estado == "disponible" %} · Precio por confirmar{% endif %}</p>
   {% else %}
     <div class="obra-sale">
       <p class="obra-status obra-status--{{ estado }}">{{ etiqueta }}</p>
-      {% if mostrar_precio %}
-        {% capture enlace %}{% include mercado-pago.html url=include.obra.url_pago %}{% endcapture %}
-        {% if enlace != empty %}
-          <div class="obra-purchase">
+      {% if estado == "disponible" %}
+        {% capture enlace %}{% if mostrar_precio %}{% include mercado-pago.html url=include.obra.url_pago %}{% endif %}{% endcapture %}
+        <div class="obra-purchase">
+          {% if mostrar_precio %}
             {{ monto }}
-            <a class="hero-link" href="{{ enlace | escape }}" aria-describedby="pago-info" rel="noreferrer">Comprar esta obra <span aria-hidden="true">{% include flecha.html %}</span></a>
-          </div>
+          {% else %}
+            <span class="obra-price-pending">Precio por confirmar</span>
+          {% endif %}
+          {% if enlace != empty %}
+            <a class="hero-link" data-checkout href="{{ enlace | escape }}" aria-describedby="pago-info" rel="noreferrer">Comprar esta obra <span aria-hidden="true">{% include flecha.html %}</span></a>
+          {% else %}
+            {% capture consulta %}{% if mostrar_precio %}Consultar compra{% else %}Consultar precio{% endif %}{% endcapture %}
+            {% capture asunto %}{{ consulta }} · {{ include.obra.title }}{% endcapture %}
+            {% capture mensaje %}Hola, me interesa la obra «{{ include.obra.title }}». ¿Podrían informarme sobre {% unless mostrar_precio %}su precio y {% endunless %}las condiciones de entrega? Gracias.{% endcapture %}
+            <a class="hero-link obra-inquiry" href="mailto:{{ site.email_ventas | escape }}?subject={{ asunto | url_encode | replace: '+', '%20' }}&amp;body={{ mensaje | url_encode | replace: '+', '%20' }}">{{ consulta }} <span aria-hidden="true">{% include flecha.html %}</span></a>
+          {% endif %}
+        </div>
+        {% if enlace != empty %}
           <p id="pago-info">Mercado Pago procesa y confirma tu pago en su sitio. <a href="{{ '/privacidad/' | relative_url }}#condiciones">Condiciones de compra y privacidad</a></p>
         {% else %}
-          {{ monto }}
+          <p class="obra-contact">Consultas por correo · {{ site.email_ventas | escape }}</p>
         {% endif %}
       {% endif %}
     </div>

@@ -147,7 +147,10 @@ button, input { font: inherit; }
 .obra-purchase .hero-link span { display: flex; }
 .obra-purchase .hero-link:hover { background: var(--plum); color: var(--paper); }
 .obra-purchase .hero-link:focus-visible { outline-color: var(--plum); }
-#pago-info { margin: 10px 0 0; font: 14px/1.45 var(--sans); color: var(--muted); }
+.obra-price-pending { font: italic 19px/1.12 var(--serif); color: var(--plum); text-wrap: balance; }
+.obra-inquiry { background: var(--plum); color: var(--paper); }
+.obra-purchase .obra-inquiry:hover { background: var(--clay); }
+.obra-contact, #pago-info { margin: 10px 0 0; font: 14px/1.45 var(--sans); color: var(--muted); }
 html { scroll-padding-bottom: var(--barra, 0px); }
 .page-obra { padding-bottom: var(--barra, env(safe-area-inset-bottom)); }
 @media (max-width: 760px) {
