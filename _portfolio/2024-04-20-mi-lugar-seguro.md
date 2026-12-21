@@ -7,6 +7,17 @@ anio: "2024"
 imagen_principal: "Mi-Lugar-Seguro.png"
 estado_comercial: disponible
 certificado_id: "DT-2024-003"
+escenas:
+  - imagen: primera-casa
+    cuadro: true
+    alt: "Una pareja se acurruca en el sillón entre cajas de mudanza. Sobre ellos, los dos gatos duermen abrazados."
+    para: "recordar su primera casa"
+    texto: "Cuelguen este abrazo sobre el primer sillón que eligieron juntos. Años después, aunque hayan cambiado de casa y de sillón, ahí seguirá aquella primera noche entre cajas."
+  - imagen: abrazo
+    alt: "Una hija cierra los ojos y recarga la cabeza en el hombro de su mamá."
+    para: "devolver un abrazo"
+    texto: "Si al ver a estos dos gatos pensaste en alguien, puedes regalarle el cuadro con una nota de cuatro palabras."
+    dedicatoria: "Así me siento contigo"
 ---
 
 En **"Mi Lugar Seguro"**, la artista nos invita a ser testigos de un instante donde el tiempo se detiene y el ruido exterior desaparece. A través de una composición orgánica y envolvente, la obra captura la esencia más pura del acompañamiento: la entrega absoluta.

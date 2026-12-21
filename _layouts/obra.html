@@ -59,6 +59,35 @@ layout: default
     <div class="obra-copy">{{ content }}</div>
   </section>
 
+  {% if page.escenas.size > 0 %}
+    <section class="obra-escenas" aria-labelledby="en-tu-vida">
+      <h2 class="eyebrow" id="en-tu-vida">La obra en tu vida</h2>
+      <div class="obra-escenas__lista">
+        {% for escena in page.escenas %}
+          <figure class="obra-escena">
+            <div class="obra-escena__imagen">
+              <img src="{{ '/assets/img/escenas/' | append: escena.imagen | append: '.webp' | relative_url }}"
+                   alt="{{ escena.alt | escape }}" width="756" height="504" loading="lazy" decoding="async">
+              {% if escena.cuadro %}
+                <span class="obra-escena__cuadro obra-escena__cuadro--{{ escena.imagen | escape }}">
+                  <img src="{{ principal | escape }}" alt="" loading="lazy" decoding="async">
+                </span>
+              {% endif %}
+            </div>
+            <figcaption>
+              <h3><em>Para</em> {{ escena.para | escape }}</h3>
+              <p>{{ escena.texto | escape }}</p>
+              {% if escena.dedicatoria %}
+                <p class="obra-escena__nota">«{{ escena.dedicatoria | escape }}».</p>
+              {% endif %}
+            </figcaption>
+          </figure>
+        {% endfor %}
+      </div>
+      <p class="obra-escenas__pie">Pintura de {{ autor }}. Escenas ilustradas con IA, sin escala.</p>
+    </section>
+  {% endif %}
+
   <nav class="obra-back" aria-label="Navegación entre obras">
     <a class="text-link" href="{{ '/portfolio/' | relative_url }}"><span aria-hidden="true">←</span> Toda la obra</a>
     {% if site.portfolio.size > 1 %}

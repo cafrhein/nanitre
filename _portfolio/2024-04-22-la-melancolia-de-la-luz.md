@@ -7,6 +7,17 @@ anio: "2024"
 imagen_principal: "La-Melancolía-de-la-Luz.png"
 estado_comercial: disponible
 certificado_id: "DT-2024-005"
+escenas:
+  - imagen: desayuno
+    cuadro: true
+    alt: "Una mujer en pijama toma café junto a la ventana. En la pared del comedor, un ramo de lirios pintados."
+    para: "tener flores un martes cualquiera"
+    texto: "¿Solo pones flores en la mesa cuando esperas visitas? Cuelga estos lirios donde tomas el primer café de la mañana. Hoy las flores son para ti."
+  - imagen: aniversario
+    alt: "Una pareja baila en la sala al lado de un tocadiscos y un ramo de lirios rosados."
+    para: "volver a bailar aquella canción"
+    texto: "¿Había lirios en su boda? El día de su aniversario, sorprende a tu pareja con este ramo y la canción de su primer baile."
+    dedicatoria: "¿Bailamos?"
 ---
 
 **"La Melancolía de la Luz"** representa una incursión poética de Edna Daniela Trejo Martínez en el género del bodegón. Con esta pieza, la artista traslada su mirada sensible de los seres vivos a la naturaleza inerte, infundiéndole una vida propia a través del color y la textura.

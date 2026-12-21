@@ -7,6 +7,16 @@ anio: "2024"
 imagen_principal: "El-Brillo-de-la-Espera.png"
 estado_comercial: disponible
 certificado_id: "DT-2024-004"
+escenas:
+  - imagen: bienvenida
+    cuadro: true
+    alt: "Un perro blanco salta a saludar a una mujer. Su retrato cuelga sobre la mesa de las llaves."
+    para: "celebrar la vuelta a casa"
+    texto: "Sales cinco minutos por pan y te recibe como si llevaras un año fuera. Cuelga esa mirada junto a la puerta, donde empieza la fiesta cada vez que vuelves."
+  - imagen: recuerdos
+    alt: "Junto a un collar rojo, una foto de un perro con las orejas al viento asomado a la ventanilla de un coche."
+    para: "seguir contando sus historias"
+    texto: "Junto al retrato, pon su primer collar y esa foto que siempre te hace reír. Cuando alguien te pregunte por él, ¿qué travesura vas a contar primero?"
 ---
 
 **"El Brillo de la Espera"** es un retrato que vibra con la energía de la alegría contenida. En esta pieza, Edna Daniela Trejo Martínez nos regala una mirada frontal cargada de expectación y afecto, capturando la esencia misma de la lealtad.

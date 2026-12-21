@@ -7,6 +7,17 @@ anio: "2025"
 imagen_principal: "Huellas_de_una Historia.png"
 estado_comercial: disponible
 certificado_id: "DT-2025-001"
+escenas:
+  - imagen: taller
+    cuadro: true
+    alt: "Un carpintero cepilla una tabla en su taller. Sobre el banco de trabajo cuelga la pintura del zapato gastado."
+    para: "recordar cómo empezaste"
+    texto: "El día que abras tu propio taller, cuelga este zapato donde puedas verlo mientras trabajas. Tú sabes cuánto camino hay entre tu primera herramienta y la llave de ese lugar."
+  - imagen: pasos
+    alt: "Un niño corre con los brazos abiertos hacia su papá, que cruza la puerta con las botas de trabajo puestas."
+    para: "darle las gracias a papá"
+    texto: "Cuando se jubile, puedes regalarle esta obra con un recuerdo de infancia que tal vez nunca le contaste."
+    dedicatoria: "Papá, reconocía tus pasos mucho antes de oír la llave en la puerta"
 ---
 
 En **"Huellas de una Historia"**, la artista nos confronta con la elocuencia de lo inanimado. La obra no es simplemente el retrato de un objeto cotidiano, sino un mapa visual de la experiencia humana, donde cada pliegue y desgaste del cuero narra una trayectoria de vida.
