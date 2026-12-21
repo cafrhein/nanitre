@@ -19,7 +19,7 @@ En la cabecera de cada ficha, añade dos entradas a `escenas`. Puedes tomar como
 
 Cada entrada contiene `para` (el título en infinitivo, sin la palabra «Para»), `texto`, `imagen` (nombre sin extensión del WebP en `assets/img/escenas/`) y `alt` (descripción de lo visible). La `dedicatoria` es opcional y la plantilla añade las comillas. Usa ilustraciones horizontales de 756 × 504 px. Revisa la atribución de las ilustraciones si cambia su procedencia.
 
-Para mostrar la foto original en una pared, añade `cuadro: true` a esa escena y define la posición, el ancho y la proporción de la pintura en `.obra-escena__cuadro--nombre-de-imagen` en `assets/css/main.scss`. Comprueba el encuadre en celular y escritorio. La plantilla omite la sección cuando aún no hay escenas.
+Para mostrar la foto original en una pared, añade `cuadro: true` a esa escena y define la posición, el ancho y la proporción de la pintura en `.obra-escena__cuadro--nombre-de-imagen` en `_includes/obra-escenas.css`. Comprueba el encuadre en celular y escritorio. La plantilla omite la sección cuando aún no hay escenas.
 
 ## Antes de activar un anuncio
 

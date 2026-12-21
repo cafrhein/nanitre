@@ -16,7 +16,10 @@
   {% if page.layout == 'obra' or page.body_class == 'portfolio-page' %}
   <script defer src="{{ '/assets/js/obra.js' | relative_url }}"></script>
   {% endif %}
-  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  {% if page.escenas.size > 0 %}
+    <style>{% include obra-escenas.css %}</style>
+  {% endif %}
 </head>
 <body class="page-{{ page.layout | default: 'default' }}{% if page.body_class %} {{ page.body_class }}{% endif %}">
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
