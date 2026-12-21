@@ -29,3 +29,14 @@ author:
   name: "Daniela Trejo"
   github: "danitrejo"
   instagram: "@naniitre"
+
+defaults:
+  - scope:
+      path: ""
+      type: portfolio
+    values:
+      moneda: MXN
+      estado_comercial: no_en_venta
+
+# Dejar vacío hasta configurar la medición de campañas.
+meta_pixel_id:

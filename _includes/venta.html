@@ -1,0 +1,33 @@
+{%- assign estado = include.obra.estado_comercial -%}
+{%- assign etiqueta = site.data.estados[estado] -%}
+{%- if etiqueta and estado != "no_en_venta" -%}
+  {%- assign precio = include.obra.precio -%}
+  {%- assign moneda = include.obra.moneda | default: "MXN" | upcase -%}
+  {%- assign mostrar_precio = false -%}
+  {%- assign importe = precio | plus: 0 | round: 2 -%}
+  {%- if estado == "disponible" and importe > 0 and importe == precio and moneda.size == 3 -%}
+    {%- assign mostrar_precio = true -%}
+    {%- capture monto -%}
+      <span class="obra-price" data-precio="{{ importe }}" data-moneda="{{ moneda | escape }}"><span>{{ precio }}</span> <small>{{ moneda | escape }}</small></span>
+    {%- endcapture -%}
+  {%- endif -%}
+  {% if include.resumen %}
+    <p class="portfolio-sale">{{ etiqueta }}{% if mostrar_precio %} · {{ monto }}{% endif %}</p>
+  {% else %}
+    <div class="obra-sale">
+      <p class="obra-status obra-status--{{ estado }}">{{ etiqueta }}</p>
+      {% if mostrar_precio %}
+        {% capture enlace %}{% include mercado-pago.html url=include.obra.url_pago %}{% endcapture %}
+        {% if enlace != empty %}
+          <div class="obra-purchase">
+            {{ monto }}
+            <a class="hero-link" href="{{ enlace | escape }}" aria-describedby="pago-info" rel="noreferrer">Comprar esta obra <span aria-hidden="true">{% include flecha.html %}</span></a>
+          </div>
+          <p id="pago-info">Mercado Pago procesa y confirma tu pago en su sitio. <a href="{{ '/privacidad/' | relative_url }}#condiciones">Condiciones de compra y privacidad</a></p>
+        {% else %}
+          {{ monto }}
+        {% endif %}
+      {% endif %}
+    </div>
+  {% endif %}
+{%- endif -%}

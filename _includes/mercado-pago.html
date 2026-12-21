@@ -1,0 +1,16 @@
+{%- comment -%}
+  Solo enlaces públicos de cobro mexicanos o abreviados, con un identificador
+  simple. La barra final del prefijo delimita el dominio completo.
+{%- endcomment -%}
+{%- assign prefijos = "https://mpago.la/,https://link.mercadopago.com.mx/,https://www.mercadopago.com.mx/payment-link/,https://mercadopago.com.mx/payment-link/,https://www.mercadopago.com.mx/checkout/v1/redirect?pref_id=" | split: "," -%}
+{%- for prefijo in prefijos -%}
+  {%- assign inicio = include.url | slice: 0, prefijo.size -%}
+  {%- if inicio == prefijo -%}
+    {%- assign codigo = include.url | remove_first: prefijo -%}
+    {%- assign codificado = codigo | url_encode -%}
+    {%- if codigo != empty and codigo == codificado and codigo != "." and codigo != ".." -%}
+      {{- include.url -}}
+    {%- endif -%}
+    {%- break -%}
+  {%- endif -%}
+{%- endfor -%}

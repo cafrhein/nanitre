@@ -2,11 +2,20 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% if page.title and page.title != 'Inicio' %}{{ page.title }} — {% endif %}Nanitre · Daniela Trejo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0{% if page.layout == 'obra' %}, viewport-fit=cover{% endif %}">
+  <title>{% if page.title and page.title != 'Inicio' %}{{ page.title | escape }} — {% endif %}Nanitre · Daniela Trejo</title>
   <meta name="description" content="{{ page.description | default: site.description | strip_html | strip_newlines | truncate: 160 }}">
   <meta name="theme-color" content="{% if page.body_class == 'home-page' %}#30152d{% else %}#fbf4e8{% endif %}">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
+  {% if page.layout == 'obra' %}
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ page.title | escape }} · {{ site.author.name | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:image" content="{{ '/assets/img/' | append: page.imagen_principal | absolute_url | escape }}">
+  {% endif %}
+  {% if page.layout == 'obra' or page.body_class == 'portfolio-page' %}
+  <script defer src="{{ '/assets/js/obra.js' | relative_url }}"></script>
+  {% endif %}
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
 </head>
 <body class="page-{{ page.layout | default: 'default' }}{% if page.body_class %} {{ page.body_class }}{% endif %}">
@@ -21,7 +30,7 @@
       <a href="{{ '/perfil/' | relative_url }}"{% if page.url contains '/perfil' %} aria-current="page"{% endif %}>Artista</a>
       <a href="{{ '/blog/' | relative_url }}"{% if page.url contains '/blog' %} aria-current="page"{% endif %}>Cuaderno</a>
     </nav>
-    <a class="verify-link" href="{{ '/verificacion/' | relative_url }}"{% if page.url contains '/verificacion' %} aria-current="page"{% endif %}>Verificar <span aria-hidden="true">↗</span></a>
+    <a class="verify-link" href="{{ '/verificacion/' | relative_url }}"{% if page.url contains '/verificacion' %} aria-current="page"{% endif %}>Verificar <span aria-hidden="true">{% include flecha.html %}</span></a>
   </header>
 
   <main id="contenido">
@@ -31,11 +40,11 @@
   <footer class="site-footer">
     <a class="footer-mark" href="{{ '/' | relative_url }}">nanitre.com</a>
     <div class="footer-nav">
-      <a href="https://www.instagram.com/naniitre?igsh=MXA5dWx4czN4OGFtaw==" target="_blank" rel="noopener">Instagram ↗</a>
-      <a href="https://patreon.com/Daniverso?utm_medium=clipboard_copy&utm_source=copyLink&utm_campaign=creatorshare_fan&utm_content=join_link" target="_blank" rel="noopener">Patreon ↗</a>
-      <a href="mailto:{{ site.email }}">Contacto ↗</a>
+      <a href="https://www.instagram.com/naniitre?igsh=MXA5dWx4czN4OGFtaw==" target="_blank" rel="noopener">Instagram {% include flecha.html %}</a>
+      <a href="https://patreon.com/Daniverso?utm_medium=clipboard_copy&utm_source=copyLink&utm_campaign=creatorshare_fan&utm_content=join_link" target="_blank" rel="noopener">Patreon {% include flecha.html %}</a>
+      <a href="mailto:{{ site.email }}">Contacto {% include flecha.html %}</a>
     </div>
-    <p>Daniela Trejo · Artes Visuales<br>© {{ "now" | date: "%Y" }} Todos los derechos reservados.</p>
+    <p><a class="footer-legal" href="{{ '/privacidad/' | relative_url }}">Condiciones y privacidad</a><br>Daniela Trejo · Artes Visuales<br>© {{ "now" | date: "%Y" }} Todos los derechos reservados.</p>
   </footer>
 </body>
 </html>

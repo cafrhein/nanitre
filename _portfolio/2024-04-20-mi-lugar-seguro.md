@@ -5,6 +5,7 @@ tecnica: "Acrílico sobre lienzo"
 dimensiones: "60 x 60 cm"
 anio: "2024"
 imagen_principal: "Mi-Lugar-Seguro.png"
+estado_comercial: disponible
 certificado_id: "DT-2024-003"
 ---
 

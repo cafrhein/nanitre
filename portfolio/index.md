@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Obra
+body_class: portfolio-page
 description: Portafolio de obra seleccionada de Daniela Trejo.
 ---
 
@@ -16,13 +17,14 @@ description: Portafolio de obra seleccionada de Daniela Trejo.
   {% for obra in site.portfolio %}
   <article class="portfolio-card">
     <a href="{{ obra.url | relative_url }}">
-      <img src="{{ '/assets/img/' | append: obra.imagen_principal | relative_url }}" alt="{{ obra.title }}" loading="{% if forloop.index > 2 %}lazy{% else %}eager{% endif %}">
+      <img src="{{ '/assets/img/' | append: obra.imagen_principal | relative_url }}" alt="{{ obra.title | escape }}" loading="{% if forloop.index > 2 %}lazy{% else %}eager{% endif %}">
       <div class="portfolio-card__meta">
         <div>
-          <h2>{{ obra.title }}</h2>
+          <h2>{{ obra.title | escape }}</h2>
           <p>{{ obra.tecnica }} · {{ obra.dimensiones }} · {{ obra.anio }}</p>
+          {% include venta.html obra=obra resumen=true %}
         </div>
-        <span class="portfolio-card__arrow" aria-hidden="true">↗</span>
+        <span class="portfolio-card__arrow" aria-hidden="true">{% include flecha.html %}</span>
       </div>
     </a>
   </article>

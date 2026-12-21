@@ -5,6 +5,7 @@ tecnica: "Óleo sobre lienzo"
 dimensiones: "50 x 50 cm"
 anio: "2024"
 imagen_principal: "El-Brillo-de-la-Espera.png"
+estado_comercial: disponible
 certificado_id: "DT-2024-004"
 ---
 

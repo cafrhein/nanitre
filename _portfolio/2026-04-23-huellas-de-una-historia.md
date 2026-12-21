@@ -5,6 +5,7 @@ tecnica: "Óleo sobre lienzo"
 dimensiones: "40 x 30 cm"
 anio: "2025"
 imagen_principal: "Huellas_de_una Historia.png"
+estado_comercial: disponible
 certificado_id: "DT-2025-001"
 ---
 

@@ -13,7 +13,7 @@ description: Consulta el registro público de certificados de autenticidad de Na
     <form class="verify-form" id="verifyForm">
       <label class="skip-link" for="certId">Identificador del certificado</label>
       <input type="text" id="certId" name="certId" placeholder="DT-2024-003" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
-      <button type="submit">Consultar <span aria-hidden="true">↗</span></button>
+      <button type="submit">Consultar <span aria-hidden="true">{% include flecha.html %}</span></button>
     </form>
     <p class="verify-help">El identificador aparece en el certificado físico o digital entregado con la pieza.</p>
   </div>
@@ -36,11 +36,12 @@ description: Consulta el registro público de certificados de autenticidad de Na
 <script>
   const certificateDatabase = [
     {% for cert in site.data.certificados %}
+    {% assign obra = site.portfolio | where: "certificado_id", cert.id | first %}
     {
       id: "{{ cert.id | upcase }}",
       titulo: "{{ cert.titulo }}",
       tecnica: "{{ cert.tecnica }}",
-      propietario: "{{ cert.propietario }}",
+      disponibilidad: {{ site.data.estados[obra.estado_comercial] | default: "No está a la venta" | jsonify }},
       fecha: "{{ cert.anio }}",
       estado: "{{ cert.estado }}",
       imagen: "{{ cert.imagen | replace: '/nanitre', '' | relative_url }}"
@@ -84,7 +85,7 @@ description: Consulta el registro público de certificados de autenticidad de Na
           '<div class="result-row"><span>Técnica</span><strong>' + piece.tecnica + '</strong></div>' +
           '<div class="result-row"><span>Año de registro</span><strong>' + piece.fecha + '</strong></div>' +
           '<div class="result-row"><span>Estado</span><strong>' + piece.estado + '</strong></div>' +
-          '<div class="result-row"><span>Disponibilidad</span><strong>' + piece.propietario + '</strong></div>' +
+          '<div class="result-row"><span>Disponibilidad</span><strong>' + piece.disponibilidad + '</strong></div>' +
         '</div>' +
         '<div class="result-code">REGISTRO NANITRE · ' + piece.id + '</div>';
     } else {
@@ -98,6 +99,12 @@ description: Consulta el registro público de certificados de autenticidad de Na
     }
     openResult();
   });
+
+  const certificado = new URLSearchParams(location.search).get("certificado");
+  if (certificado) {
+    input.value = certificado;
+    form.requestSubmit();
+  }
 
   closeButton.addEventListener("click", closeResult);
   modal.addEventListener("click", function (event) {

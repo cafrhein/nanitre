@@ -2,43 +2,68 @@
 layout: default
 ---
 
-<article class="obra">
-  <header class="obra-head">
-    <div>
-      <p class="eyebrow">Obra / {{ page.anio }}</p>
-      <h1>{{ page.title }}</h1>
+<article class="obra" data-obra="{{ page.url | escape }}" data-pixel="{{ site.meta_pixel_id | escape }}">
+  <div class="obra-intro">
+    <div class="obra-gallery">
+      {% assign principal = '/assets/img/' | append: page.imagen_principal | relative_url %}
+      {% assign autor = site.author.name | escape %}
+      <img class="obra-image" src="{{ principal }}" alt="{{ page.title | escape }} de {{ autor }}" fetchpriority="high">
+      {% if page.fotos_adicionales.size > 0 %}
+        <nav class="obra-thumbs" aria-label="Fotografías de la obra">
+          <a href="{{ principal }}" aria-current="true">
+            <img src="{{ principal }}" alt="{{ page.title | escape }} de {{ autor }}">
+          </a>
+          {% for foto in page.fotos_adicionales %}
+            {% assign ruta = '/assets/img/' | append: foto.imagen | relative_url %}
+            <a href="{{ ruta }}">
+              <img src="{{ ruta }}" alt="{{ foto.alt | escape }}" loading="lazy">
+            </a>
+          {% endfor %}
+        </nav>
+      {% endif %}
     </div>
-    <dl class="obra-facts">
-      <div><dt>Técnica</dt><dd>{{ page.tecnica }}</dd></div>
-      <div><dt>Dimensiones</dt><dd>{{ page.dimensiones }}</dd></div>
-      <div><dt>Año</dt><dd>{{ page.anio }}</dd></div>
-    </dl>
-  </header>
 
-  <img class="obra-image" src="{{ '/assets/img/' | append: page.imagen_principal | relative_url }}" alt="{{ page.title }} de Daniela Trejo">
+    <div class="obra-info">
+      <header class="obra-head">
+        <h1>{{ page.title | escape }}</h1>
+        <a href="{{ '/perfil/' | relative_url }}">{{ autor }}</a>
+      </header>
+      <dl class="obra-facts">
+        <div><dt>Técnica</dt><dd>{{ page.tecnica | escape }}</dd></div>
+        <div><dt>Dimensiones</dt><dd>{{ page.dimensiones | escape }}</dd></div>
+        <div><dt>Año</dt><dd>{{ page.anio | escape }}</dd></div>
+      </dl>
 
-  <div class="obra-body">
-    <div class="obra-copy">{{ content }}</div>
-    <aside class="cert-panel" aria-labelledby="cert-title">
-      <span class="cert-panel__status">✓ Obra registrada</span>
-      <h2 id="cert-title">Certificado de autenticidad</h2>
-      <p>Esta pieza forma parte del registro público del estudio Nanitre.</p>
-      <div class="cert-code">{{ page.certificado_id }}</div>
-      <a class="text-link" href="{{ '/verificacion/' | relative_url }}">Consultar registro <span aria-hidden="true">↗</span></a>
-    </aside>
+      {% include venta.html obra=page %}
+
+      {% assign certificado = site.data.certificados | where: "id", page.certificado_id | first %}
+      {% if certificado %}
+        <a class="cert-panel" href="{{ '/verificacion/' | relative_url }}?certificado={{ certificado.id | url_encode }}">
+          <span class="cert-panel__status">✓ Obra registrada</span>
+          <span class="cert-code">{{ certificado.id | escape }}</span>
+          <span class="cert-title">Certificado de autenticidad</span>
+          <span aria-hidden="true">{% include flecha.html %}</span>
+        </a>
+      {% endif %}
+      {% if page.estado_comercial == 'disponible' and page.entrega and page.entrega != empty %}
+        <section class="obra-delivery">
+          <h2>Entrega</h2>
+          <p>{{ page.entrega | escape | newline_to_br }}</p>
+        </section>
+      {% endif %}
+    </div>
   </div>
+
+  <section class="obra-body">
+    <h2 class="eyebrow">Sobre la obra</h2>
+    <div class="obra-copy">{{ content }}</div>
+  </section>
 
   <nav class="obra-back" aria-label="Navegación entre obras">
     <a class="text-link" href="{{ '/portfolio/' | relative_url }}"><span aria-hidden="true">←</span> Toda la obra</a>
-    {% assign current_work_found = false %}
-    {% for obra in site.portfolio %}
-      {% if current_work_found %}
-        <a class="text-link" href="{{ obra.url | relative_url }}" aria-label="Siguiente obra: {{ obra.title | escape }}">Siguiente obra <span aria-hidden="true">→</span></a>
-        {% break %}
-      {% endif %}
-      {% if obra.url == page.url %}
-        {% assign current_work_found = true %}
-      {% endif %}
-    {% endfor %}
+    {% if site.portfolio.size > 1 %}
+      {% assign siguiente = page.next | default: site.portfolio.first %}
+      <a class="text-link" href="{{ siguiente.url | relative_url }}" aria-label="Siguiente obra: {{ siguiente.title | escape }}">Siguiente obra <span aria-hidden="true">→</span></a>
+    {% endif %}
   </nav>
 </article>

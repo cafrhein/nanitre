@@ -5,6 +5,7 @@ tecnica: "Óleo sobre lienzo"
 dimensiones: "70 x 50 cm"
 anio: "2024"
 imagen_principal: "La-Melancolía-de-la-Luz.png"
+estado_comercial: disponible
 certificado_id: "DT-2024-005"
 ---
 
